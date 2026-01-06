@@ -1,0 +1,300 @@
+{
+  "app": {
+    "port": 3000,
+    "env": "default"
+  },
+  "opstrackerDownload": {
+    "url": "https://opstracker-api-iop.eng.vzwcorp.com/c2/Agents/C2/agent_doExport_asFile.php",
+    "Authorization": "Basic cy1pb3AyOlYlYzIkTjc1dQ==",
+    "CFD_AUTODELETEFILE": 1
+  },
+
+  "iopdbConfig": {
+    "poolMin": 10,
+    "poolMax": 10,
+    "poolIncrement": 4,
+    "poolTimeout": 3000,
+    "queueTimeout": 0,
+    "stmtCacheSize": 60000,
+    "name": "iopdb",
+    "env": "dev",
+    "mode": "rac",
+    "instance": "service",
+    "serviceName": "svc_iop_app_high_02",
+    "filePath": "/usr/apps/iop/db_details/db_credentials_dev.json"
+  },
+  "iopdbConfig1": {
+    "host": "txsliopdd1v.nss.vzwnet.com",
+    "port": 1521,
+    "dbName": "iopdd.txsliopdd1v",
+    "user": "iopadmin",
+    "password": "IopAdmin12#",
+    "poolMin": 10,
+    "poolMax": 10,
+    "poolIncrement": 4,
+    "poolTimeout": 3000,
+    "queueTimeout": 0,
+    "stmtCacheSize": 60000
+  },
+  "mssqlConfig": {
+    "user": "OPSTRACKER_READER_VENDORPORTAL",
+    "password": "!V3ndorPort@L*",
+    "server": "txslpmtkpd2v.nss.vzwnet.com",
+    "database": "NETOPSCOM",
+    "pool": {
+      "max": 10,
+      "min": 0,
+      "idleTimeoutMillis": 30000
+    },
+    "options": {
+      "trustServerCertificate": true
+    }
+  },
+  "ldap": {
+    "url": "ldap://uswinlb.vzwcorp.com:389",
+    "base": "DC=uswin,DC=ad,DC=vzwcorp,DC=com",
+    "bindDN": "USWIN\\svc-iop",
+    "bindCredentials": "iZ14pD10iiZ14pD10iiZ14pD10"
+  },
+  "initiatives": {
+    "upgrade100Mhz": "%5G_POWER_INCREASE%",
+    "downgrade60Mhz": "-"
+  },
+  "siteService": {
+    "url": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/rest/getList.php",
+    "keysUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/vzw/getSiteKeys.php",
+    "detailsUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/rest/record.php",
+    "detailsUrlNew": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/VZW/getSiteInfo.php",
+    "siteContactUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/vzw/getSiteContacts.php",
+    "attachmentUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/rest/getlist.php",
+    "searchUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/gettypeaheaddata.php",
+    "infoByKeyUrl": "http://txslpmtkpa5v.nss.vzwnet.com//c2/API/VZW/getSiteInfoByAnyID.php",
+    "opstrackerUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/HTML/VZW/html_site.php?cfd_onloadunid=",
+    "opstrackerUrl_wip": "http://txslpmtkpa5v.nss.vzwnet.com/c2/HTML/VZW/html_site_wip.php?cfd_onloadunid=",
+    "opstrackerEmailList": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/VZW/getIssueEmails.php?&type=${type}&unid=${unid}",
+    "fileUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2Attachments/",
+    "uploadUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/Agents/C2/agent_fileUpload_JQ.php",
+    "domain": "http://txslpmtkpa5v.nss.vzwnet.com",
+    "cZonesUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2/API/VZW/getCalloutZoneInfo.php?submarket=${submarket}&recordtype=site",
+    "keywordUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/getkeyworddata.php",
+    "czUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2/API/VZW/getCalloutZoneInfo.php",
+    "qissueUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2/HTML/VZW/html_site_issue.php?cfd_site=",
+    "typeAheadUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/gettypeaheaddata.php",
+    "createQissue": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/record.php?retrieveformat=simple&retrieve=*",
+    "getQualityIssues": "http://txslpmtkpa5v.nss.vzwnet.com/c2/api/rest/record.php",
+    "getKeyWords": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/getkeyworddata.php?name=SITEISSUE_STATUS,SITEISSUE_BUDGET_TYPE,SITEISSUE_PRIORITY,SITEISSUE_PROBLEMTYPE,SITEISSUE_RESPONSIBLEFORISSUE,SITEISSUE_RESPONSIBLEFORCORRECTING",
+    "getResolutionType": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/getkeyworddata.php",
+    "enodebHealthcheckUrl": "http://txslonpda2v:19057/enodebHC/",
+    "enodebHealthCheckWithAttachmentUrl": "http://txslonpda2v.nss.vzwnet.com:19057/enodebHC/",
+    "radioReset": "http://txslonpda2v.nss.vzwnet.com:19058/",
+    "radioUnitorCellList": "http://njbbmomlpa9v.nss.vzwnet.com:5045/mom/",
+    "radioLockorUnlock": "http://txsliopda2v.nss.vzwnet.com:8080/",
+    "node5GR": "http://txslpmtkpa5v.nss.vzwnet.com/c2/API/REST/record.php",
+    "generatorInfoUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2/API/VZW/getGenInfo.php",
+    "genReadingsUrl": "http://txslpmtkpa5v.nss.vzwnet.com/C2/API/VZW/genReadings.php",
+    "vwrsUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/HTML/VZW/html_vendor_workorder.php",
+    "qissueNotifUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/Agents/C2/agent_sendFormLetter_Ex.php",
+    "getIvrSiteLockType": "http://localhost:8080/db/site/lock/prepops",
+    "getIvrSiteLocks": "http://localhost:8080/db/site/${site_unid}/locks",
+    "createIvrSiteLock": "http://localhost:8080/db/site/${site_unid}/lock",
+    "updateIvrSiteLock": "http://localhost:8080/db/site/lock/${lock_id}",
+    "deleteIvrSiteLock": "http://localhost:8080/db/site/lock/${lock_id}",
+    "siteKeys": "http://localhost:8080/site/${site_unid}/keys",
+    "cdmaLockUnlock": "http://txslonpda2v.nss.vzwnet.com:19049/cdma"
+  },
+  "remedySwitchLookup": {
+    "url": "http://naiservice.vh.vzwnet.com:8000/TopoRestWs/topo/site/opslocation/json/mapping/4/"
+  },
+  "appp": {
+    "port": 5003,
+    "authHeader": "Basic V0lOLVZaV05FVFxTLWlvcDp3b1JEMjk1IQ==",
+    "authEnabled": false,
+    "userRefreshInterval": 900000,
+    "node5gRefreshInterval": 3600000,
+    "activeRootDriveInterval": 1500000,
+    "gcInterval": 3600000,
+    "timeout": {
+      "enabled": true,
+      "get": 120000,
+      "post": 120000,
+      "put": 120000,
+      "remove": 120000,
+      "LockUnLock": 600000,
+      "opstracker": 15000
+    },
+    "server": "http://txsliopda2v.nss.vzwnet.com:8080",
+    "env": "dev",
+    "getHcCommands": true,
+    "useEnhancedSearch": true
+  },
+  "log": {
+    "filePath": "/usr/apps/iop/apps/logs/siteservice.log",
+    "level": "debug"
+  },
+  "cache": {
+    "url": "http://localhost:8080/cache/",
+    "enabled": true
+  },
+  "service": {
+    "url": "http://localhost:8080/site/"
+  },
+  "siteIntegationService": {
+    "url": "http://localhost:8080/siteintegration"
+  },
+  "switchService": {
+    "url": "http://localhost:8080/switch/"
+  },
+  "dashboardService": {
+    "url": "http://localhost:8080/dashboard"
+  },
+  "xngService": {
+    "url": "http://localhost:8080/xng"
+  },
+  "userService": {
+    "url": "http://localhost:8080/user/"
+  },
+  "auth": {
+    "secret": "secret",
+    "ttl": 3600
+  },
+  "ivrService": {
+    "url": "http://localhost:8080/ivr/"
+  },
+  "project": {
+    "url": "http://txslpmtkpa5v.nss.vzwnet.com/C2/HTML/VZW/html_site_issue.php?cfd_site=",
+    "qissueUrl": "http://txslpmtkpa5v.nss.vzwnet.com/c2/HTML/VZW/html_site_issue.php?cfd_onloadunid="
+  },
+  "fileUpload": {
+    "path": "/usr/apps/iop/apps/data/siteservice/files",
+    "enodebHC_path": "/usr/apps/iop/apps/data/siteservice/files/enbhealthchk",
+    "cdmaLock_path": "/usr/apps/iop/apps/data/siteservice/files/cdmalockunlock",
+    "maxSize": "5242880",
+    "limit": "5"
+  },
+  "healthCheckAttachment": {
+    "filePath": "/usr/apps/iop/apps/data/siteservice/files/enbhealthchk",
+    "fileWritePath": "/usr/apps/iop/apps/data/siteservice/files/attachments/",
+    "url": "http://txsliopda2v.nss.vzwnet.com:8080/site/"
+  },
+  "dbService": {
+    "url": "http://localhost:8080/db/",
+    "site_keys_enabled": true
+  },
+  "enbVendorDbService": {
+    "url": "https://iop.vh.vzwnet.com:8080/db/",
+    "site_keys_enabled": true
+  },
+  "inam": {
+    "authorization": "Basic dnp3X3dpcmVsZXNzX2luZnJhOlJ3U3huSmIyM216OGg3Mmc=",
+    "url": "https://inam-uat-sso.ebiz.verizon.com/ipm",
+    "urlCidr": "https://inam.verizon.com/ipm",
+    "restrictIpAssignmentToSwitches": true,
+    "allowedSwitchesForIpAssignment": {
+      "99687627AE551E735E2E2F4D720A34A3": true,
+      "AD20627DD64FD0F50BC322AED5149139": true,
+      "C174A92F1CDDB7B9F1534F9730EEBFF8": true,
+      "CF6BAD3C9DA3A4AB4B76C9B47F1194AA": true,
+      "C5C2EE8C26571192B5C224E3DEFCCDD6": true
+    }
+  },
+  "contactService": {
+    "url": "http://localhost:8080/contact/"
+  },
+  "rcmService": {
+    "url": "http://localhost:8080/rcmengine/"
+  },
+  "fastdashboardService": {
+    "url": "http://localhost:8080/fastdashboard/"
+  },
+
+  "fuzeProject": {
+    "url": "https://fuze.verizon.com/sitemanagement/projects.jsp?projectId=",
+    "cq_url": "https://fuze.verizon.com/ConQuest/index.jsp?projectId=",
+    "xing_url": "https://txslxngwipv.win.eng.vzwnet.com/Citrix/XenApp1/auth/login.aspx",
+    "cq_getCQInfoIop_url": "https://fuze.verizon.com/secured/cqciq-gateway/cqciq-service/cqciq/getCQInfoIop"
+  },
+  "fuzeService": {
+    "createUpdateAI": "https://fuzeuat.verizon.com/secured/events-gateway/events-service/events/createUpdateActionItems",
+    "getMileStone": "https://fuzeuat.verizon.com/secured/events-gateway/events-service/events/getEventGroups",
+    "getActionType": "https://fuzeuat.verizon.com/secured/events-gateway/events-service/events/getEventTypesByEventGroup",
+    "updateContacts": "https://fuzeuat.verizon.com/secured/fuze-gateway/fuze-service/contacts/mergeContactsForIOP"
+  },
+  "emailService": {
+    "authorization": "Basic b25wOm9ucEBQcjBk",
+    "url": "https://onp.vzwnet.com/email-service/emailNotification/send",
+    "smsUrl": "https://onp.vzwnet.com/notification-sms-n-voice/notification/notifyAll"
+  },
+  "samsungService": {
+    "url": "http://localhost:8080/samsungcfg/"
+  },
+  "ericssonService": {
+    "url": "http://localhost:8080/ericssonfast/"
+  },
+  "nokiaService": {
+    "url": "http://localhost:8080/nokiacfg/"
+  },
+  "hcAttachments": {
+    "filePath": "/usr/apps/iop/apps/data/siteservice/download/"
+  },
+  "momService": {
+    "url": "http://njbbmomlpa9v.nss.vzwnet.com:5045/mom",
+    "enable": "false"
+  },
+  "projLinks": ["FUZE SPM", "CQ", "XING"],
+
+  "xing": {
+    "alternateurl": "https://xng.vh.vzwnet.com/pls/vzwnet/xweb_site.site_filter"
+  },
+  "COVID19tooltip": "This is a COVID-19 Restricted Site",
+  "NOTACCESSIBLE24x7tooltip": "Site Not Accessible 24x7",
+
+  "rmu": {
+    "url": "http://txsliopsmda3v.nss.vzwnet.com/",
+    "AsentriaUname": "admin",
+    "AsentriaPwd": "Asentria1!",
+    "WestellUname": "superacct",
+    "WestellPwd": "SUperpassw0rd",
+    "genEnable": false
+  },
+  "vmbService": {
+    "urlProducer": "http://cospioppa6v.nss.vzwnet.com:8080/vmbservice"
+  },
+  "authService": {
+    "url": "http://txsliopda2v.nss.vzwnet.com:8080/auth/token/validate"
+  },
+  "oneEms": {
+    "deviceInfourl": "http://oneems-uat.vh.vzwnet.com:8098/info/get_raps_info/"
+  },
+  "FiveGRepeaterService": {
+    "url": "http://txsliopsmda1v.nss.vzwnet.com:8080/iopsm",
+    "iopsmdb": "http://txsliopsmda1v.nss.vzwnet.com:8080/iopsmdb"
+  },
+  "ENABLE_ERICSSON_MIGRATION": true,
+
+  "FwaDetails": {
+    "url": "http://txsleocda1v.nss.vzwnet.com/common/fwa?include=aggregate",
+    "imsiCountUrl": "http://nj51opafsa1v.nss.vzwnet.com:5001/fwa",
+    "FWASiteDetailsurl": "http://nj51opafsa1v.nss.vzwnet.com:5001/fwa/node"
+  },
+  "sectorApiFlag": true,
+  "targetedHealthCheck": true,
+  "sentryDSN": "https://947a6363109c4cd59d33990e41e28834@sentry.ebiz.verizon.com/4426",
+  "sentryEnabledServers": "txsliopsa1v,txsliopda2v",
+  "sane": {
+    "url": "txslsanepa11v.nss.vzwnet.com",
+    "username": "S-NAEAdmin",
+    "password": "iuIF326!"
+  },
+  "cdmaFlag": true,
+  "radioLockFlag": true,
+  "testSamLock": false,
+  "multiNodeFlag": true,
+  "disableCdma": true,
+  "enablePersistentCache": true,
+  "ericssonCfg": {
+    "url": "http://localhost:8080/ericssoncfg/"
+  },
+  "gsamDetailsFilePath": "/usr/apps/iop/gsam_details/gsam_sensitive_dictionary.json",
+  "bnaReportPath": "/usr/apps/iop/apps/data/siteservice/files/bna/",
+  "directErcHc": true
+}
